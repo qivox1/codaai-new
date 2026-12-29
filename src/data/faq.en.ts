@@ -119,7 +119,7 @@ export const faqPricingEn: FaqItem[] = [
   },
 ];
 
-/* ── /en/webinar/: the live webinar (24.11.2026)────────────────────
+/* ── /en/webinar/: the live webinar (20.01.2027)────────────────────
    Note the first entry: the webinar is held in GERMAN. That has to be said
    plainly on the English page — on this page, in the hero and above the
    registration form. Anything else sets the reader up for a wasted hour. */
@@ -139,7 +139,7 @@ export const faqWebinarEn: FaqItem[] = [
   },
   {
     q: 'What does attending cost — and where is the catch?',
-    a: 'Attending is free, and everyone registered receives the guide “Die KI schreibt die Shortlist.” (in German). There is no project commitment and no sales block in the webinar. Anyone who wants to talk through their results can book a 30-minute call voluntarily. That is all.',
+    a: 'Attending is free, and everyone registered receives the recording (in German). There is no project commitment. At the end we take five minutes to present how we train marketing teams. Anyone who then wants to talk through their results can book a 30-minute call voluntarily. That is all.',
   },
   {
     q: 'We are only allowed to use Microsoft Copilot — is the webinar still useful to me?',
@@ -155,7 +155,11 @@ export const faqWebinarEn: FaqItem[] = [
   },
   {
     q: 'Is there a recording?',
-    a: 'Yes. Everyone who registers receives the recording and the guide “Die KI schreibt die Shortlist.” by email afterwards — including those who cannot make the live session.',
+    a: 'Yes. Everyone who registers receives the recording by email afterwards (in German) — including those who cannot make the live session. If you could not attend live, you can ask for the 15-minute short version based on your own result.',
+  },
+  {
+    q: 'We are not an IT company — is the webinar still right for us?',
+    a: 'Yes. The figures and examples come from IT and software, but the steps are the same in every B2B industry. The webinar is for heads of marketing and marketing teams who want to build AI visibility in their own company.',
   },
 ];
 
@@ -208,7 +212,7 @@ export const faqGroupsEn: { id: string; title: string; intro: string; href: stri
   {
     id: 'webinar',
     title: 'Live webinar',
-    intro: 'Registration, agenda and recording of the webinar “AI writes the shortlist.” — held in German.',
+    intro: 'Registration, agenda and recording of the webinar “GEO in-house: your marketing team can do this itself.” — held in German.',
     href: '/en/webinar/',
     hrefLabel: 'To the webinar',
     items: faqWebinarEn,

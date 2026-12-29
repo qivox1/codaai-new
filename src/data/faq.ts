@@ -131,7 +131,7 @@ export const faqWebinar: FaqItem[] = [
   },
   {
     q: 'Was kostet die Teilnahme — und wo ist der Haken?',
-    a: 'Die Teilnahme ist kostenlos, und alle Angemeldeten bekommen den Leitfaden „Die KI schreibt die Shortlist.“. Es gibt kein Projekt-Commitment und keinen Verkaufsblock im Webinar. Wer seine Ergebnisse besprechen möchte, kann freiwillig ein 30-Minuten-Gespräch buchen — mehr nicht.',
+    a: 'Die Teilnahme ist kostenlos, und alle Angemeldeten bekommen die Aufzeichnung. Es gibt kein Projekt-Commitment. Am Ende stellen wir in fünf Minuten vor, wie wir Marketing-Teams trainieren. Wer danach seine Ergebnisse besprechen möchte, kann freiwillig ein 30-Minuten-Gespräch buchen — mehr nicht.',
   },
   {
     q: 'Bei uns ist nur Microsoft Copilot erlaubt — bringt mir das Webinar trotzdem etwas?',
@@ -147,7 +147,11 @@ export const faqWebinar: FaqItem[] = [
   },
   {
     q: 'Gibt es eine Aufzeichnung?',
-    a: 'Ja. Alle Angemeldeten bekommen im Anschluss die Aufzeichnung und den Leitfaden „Die KI schreibt die Shortlist.“ per E-Mail — auch, wenn Sie am Termin selbst nicht dabei sein können.',
+    a: 'Ja. Alle Angemeldeten bekommen im Anschluss die Aufzeichnung per E-Mail — auch, wenn Sie am Termin selbst nicht dabei sein können. Wer nicht live dabei war, bekommt auf Wunsch die Kurzfassung in 15 Minuten am eigenen Ergebnis.',
+  },
+  {
+    q: 'Wir sind kein IT-Unternehmen — passt das Webinar trotzdem?',
+    a: 'Ja. Die Zahlen und Beispiele stammen aus IT und Software, die Arbeitsschritte sind in jeder B2B-Branche dieselben. Das Webinar richtet sich an Marketingleitungen und Marketing-Teams, die KI-Sichtbarkeit im eigenen Haus aufbauen wollen.',
   },
 ];
 
@@ -202,7 +206,7 @@ export const faqGroups: { id: string; title: string; intro: string; href: string
   {
     id: 'webinar',
     title: 'Live-Webinar',
-    intro: 'Anmeldung, Ablauf und Aufzeichnung des Webinars „Die KI schreibt die Shortlist.“.',
+    intro: 'Anmeldung, Ablauf und Aufzeichnung des Webinars „GEO inhouse: Das kann Ihr Marketing-Team selbst.“.',
     href: '/webinar/',
     hrefLabel: 'Zum Webinar',
     items: faqWebinar,

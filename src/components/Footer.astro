@@ -38,14 +38,14 @@ const isWebinarPage = cleanPath.endsWith('/webinar');
    Der Teaser laeuft jetzt AUCH auf /studie: dort ist der Leser warm, und der
    Studien-Knopf faellt ohnehin weg (kein Link auf sich selbst). Auf /webinar
    bleibt er aus — Conversion-Seite ohne Exit-Pfade. */
-const showTeaser = !isWebinarPage && new Date() <= new Date('2026-11-24T12:00:00+01:00');
+const showTeaser = !isWebinarPage && new Date() <= new Date('2027-01-20T12:00:00+01:00');
 const SHOW_STUDY_BTN = true; // 06.11.2026: zeigt auf den KI-Blindtest B2B-Tech 2026 (Mittelstand-Studie tritt zurück)
 const showStudyBtn = !isStudiePage && SHOW_STUDY_BTN;
 
 /* ⚠️ Der Webinar-Knopf verschwindet nach dem Termin von selbst. Ohne diese
    Grenze wuerde der Footer sitewide ein vergangenes Datum bewerben — schlimmer
    als gar kein Link. Naechster Termin: Datum hier hochsetzen. */
-const WEBINAR_DATE = new Date('2026-11-24T12:00:00+01:00'); // 30.10.2026: Termin auf 24.11. verlegt
+const WEBINAR_DATE = new Date('2027-01-20T12:00:00+01:00'); // 29.12.2026: GEO inhouse am 20.01.2027
 const showWebinarBtn = new Date() <= WEBINAR_DATE;
 
 const studyHref = lang === 'de' ? `${base}/studie-b2b-tech/` : `${base}/en/study-b2b-tech/`;
@@ -57,19 +57,21 @@ const webinarHref = lang === 'de' ? `${base}/webinar/` : `${base}/en/webinar/`;
 const studyCopy = lang === 'de'
   ? {
       mapAlt: '',
-      kicker: 'Live-Webinar · Di, 24.11.2026 · 11:00 Uhr',
-      titleA: 'Die KI schreibt die Shortlist. Stehen Sie ',
-      titleB: 'drauf',
-      note: 'Für Softwarehersteller, Systemhäuser und IT-Dienstleister. Mit den Zahlen aus dem KI-Blindtest B2B-Tech 2026: In vier von fünf KI-Antworten fehlt die gefragte Firma.',
+      kicker: 'Live-Webinar · Mi, 20.01.2027 · 11:00 Uhr',
+      titleA: 'GEO inhouse: Das kann Ihr Marketing-Team ',
+      titleB: 'selbst',
+      titleEnd: '.',
+      note: 'Für Marketingleitungen und Marketing-Teams im B2B. Mit Live-Selbsttest und den Zahlen aus dem KI-Blindtest B2B-Tech 2026: In vier von fünf KI-Antworten fehlt die gefragte Firma.',
       cta: 'Zur Studie →',
       ctaWebinar: 'Kostenlos anmelden →',
     }
   : {
       mapAlt: '',
-      kicker: 'Live webinar · Tue, 24 Nov 2026 · 11:00 CET · held in German',
-      titleA: 'AI writes the shortlist. Are you ',
-      titleB: 'on it',
-      note: 'For software vendors, system integrators and IT service providers. With the figures from the KI-Blindtest B2B-Tech 2026: in four out of five AI answers, the company asked about is missing.',
+      kicker: 'Live webinar · Wed, 20 Jan 2027 · 11:00 CET · held in German',
+      titleA: 'GEO in-house: your marketing team can do this ',
+      titleB: 'itself',
+      titleEnd: '.',
+      note: 'For heads of marketing and B2B marketing teams. With a live self-test and the figures from the KI-Blindtest B2B-Tech 2026: in four out of five AI answers, the company asked about is missing.',
       cta: 'Read the study →',
       ctaWebinar: 'Register free →',
     };
@@ -206,7 +208,7 @@ const pageModifiedLabel = pageModified
         />
         <span class="min-w-0 flex-1 text-center sm:text-left">
           <span class="block text-xs font-semibold uppercase tracking-widest text-ondark-muted">{studyCopy.kicker}</span>
-          <span class="mt-1 block text-lg font-semibold tracking-tight sm:text-xl">{studyCopy.titleA}<span class="text-cta-on-dark">{studyCopy.titleB}</span>?</span>
+          <span class="mt-1 block text-lg font-semibold tracking-tight sm:text-xl">{studyCopy.titleA}<span class="text-cta-on-dark">{studyCopy.titleB}</span>{studyCopy.titleEnd}</span>
           {/* Vorher opacity-70 — auf dunkler Fläche kippt der Kontrast dabei
               unbemerkt, weil die Deckkraft der Vorfahren nicht in der Farbe
               steht. Jetzt explizit Navy-200: 10,0:1 auf Ink. */}

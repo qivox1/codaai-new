@@ -30,9 +30,9 @@ Auswertung von 3.744 KI-Antworten (ChatGPT, Claude, Gemini, Perplexity, Googles 
 URL: ${BASE_URL}/studie-b2b-mittelstand/
 Auswertung von 7.184 KI-Antworten zu 449 mittelständischen Unternehmen aus 258 Branchen, erhoben zu 3.592 Einkäuferfragen in ChatGPT und der Google KI-Übersicht. In 55 % der Fragen fällt der Firmenname nicht, bei 47 % der Unternehmen empfiehlt die KI namentlich Wettbewerber. Keine Zufallsstichprobe.
 
-### Webinar „Die KI schreibt die Shortlist. Stehen Sie drauf?"
+### Webinar „GEO inhouse: Das kann Ihr Marketing-Team selbst."
 URL: ${BASE_URL}/webinar/
-Kostenloses Webinar für Softwarehersteller, Systemhäuser und IT-Dienstleister am Dienstag, 24.11.2026, 11:00 Uhr, mit Norbert Schuster (strike2) und Oliver Parrizas: wie Buying Center Software und IT-Partner auswählen, und die Ergebnisse des KI-Blindtest B2B-Tech 2026 (3.744 KI-Antworten zu 100 IT- und Softwarefirmen, in vier von fünf Antworten fehlt die gefragte Firma).
+Kostenloses Webinar für Marketingleitungen und Marketing-Teams im B2B am Mittwoch, 20.01.2027, 11:00 Uhr, mit Norbert Schuster (strike2) und Oliver Parrizas: wie das eigene Marketing-Team KI-Sichtbarkeit (GEO) selbst aufbaut, statt sie einzukaufen. Mit Live-Selbsttest und den Ergebnissen des KI-Blindtest B2B-Tech 2026 (3.744 KI-Antworten zu 100 IT- und Softwarefirmen, in vier von fünf Antworten fehlt die gefragte Firma).
 
 ### Fragen & Antworten
 URL: ${BASE_URL}/faq/

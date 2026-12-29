@@ -32,7 +32,7 @@ const LANG_NOTE_SHORT = 'Held in German';
 // 06.11.2026: H1 "AI writes the shortlist. / Are you on it?" — fixed second line instead of rotating words.
 
 // 01.10.2026: zwei Termine zur Wahl, seit 06.10.2026 nur noch ein Termin, seit 30.10.2026 der 24.11. — Quelle src/data/webinar-slots.ts
-const slots = WEBINAR_SLOTS.map((s) => ({ id: s.id, day: s.en.dayLong, date: s.en.date, time: s.en.time, iso: s.start, end: s.end, short: `${s.en.day}, ${s.en.dateShort} 2026`, dateShort: s.en.dateShort, tz: s.en.time.split(' ').pop() }));
+const slots = WEBINAR_SLOTS.map((s) => ({ id: s.id, day: s.en.dayLong, date: s.en.date, time: s.en.time, iso: s.start, end: s.end, short: `${s.en.day}, ${s.en.dateShort} ${s.start.slice(0, 4)}`, dateShort: s.en.dateShort, tz: s.en.time.split(' ').pop() }));
 
 // Schmerzpunkte (Problem-Sektion) — jede Zahl aus der eigenen Studie belegt
 // Figures from the KI-Blindtest B2B-Tech 2026 (5/6 Nov 2026, 100 companies, 3,744 valid answers).
@@ -51,23 +51,27 @@ const painDaily = [
 // Learnings = die Antworten auf die Schmerzpunkte (Problem → Lösung)
 const learnings = [
   {
-    t: 'Understand where your deals are decided today',
-    d: 'The silent pre-decision in IT buying: how buying centres choose software and IT partners, why the shortlist is set before the first contact — and who writes it.',
+    t: 'See which places the AI is handing out right now',
+    d: 'For every customer question the AI names only a few providers. You see how those places are distributed today, and in the live self-test you check where your company stands in its category.',
   },
   {
-    t: 'See what the AI says about companies like yours',
-    d: 'Live cases from software and IT services, anonymised: who the AI recommends, which pages it reads to do so, and why a mid-sized firm often wins rather than the corporation.',
+    t: 'Know what your own team can change',
+    d: 'Found, read, named: the three stages a recommendation depends on. Plus a first step your marketing team can carry out that same week, without an agency.',
   },
   {
-    t: 'Know how to get onto the shortlist',
-    d: 'Found, read, named: the three stages a recommendation depends on, the content gaps per customer question — and what you can do yourself with the resources you already have.',
+    t: 'Decide: agency or your own team?',
+    d: 'A case from practice: how a marketing team took over the work itself, what the measurement shows afterwards, and why the knowledge stays in-house.',
   },
 ];
 
 const agenda = [
-  { min: '20 min', t: 'The silent pre-decision in IT buying — how buying centres choose software and IT partners', d: 'Norbert Schuster on the dark funnel, the buying centre and the decision-makers you never meet: head of IT, security, the business unit, purchasing and management — and the places they inform themselves, from comparison portals to partner programmes. Starts with a short live poll.' },
-  { min: '25 min', t: 'Live: who is on the shortlist?', d: 'Two anonymised cases from software and IT services, the results of the KI-Blindtest B2B-Tech 2026 and the three stages found, read, named — plus what you can check yourself with ChatGPT or Copilot, and where the limit is.' },
-  { min: '', t: 'Open Q&A', d: 'Your own cases in conversation with Norbert Schuster and Oliver Parrizas — for example: is a comparison-portal listing enough? Should we block AI crawlers? And what happens after the webinar.' },
+  { min: '5 min', t: 'The places are being handed out now', d: 'Oliver Parrizas with the figures from the KI-Blindtest B2B-Tech 2026: in four out of five AI answers, the company asked about is missing. Whoever starts now takes their category.' },
+  { min: '8 min', t: 'How your buyers ask today', d: 'Norbert Schuster on personas and the buying centre: if you know your buyers, you know which questions they put to the AI. Those are the buying questions that matter.' },
+  { min: '10 min', t: 'Live self-test: who does the AI recommend in your category?', d: 'You enter your website and a customer question and see after about 30 seconds whether ChatGPT, Claude, Gemini, Perplexity and Google AI Mode name you, and who they name instead.' },
+  { min: '12 min', t: 'How your team becomes the category leader in AI', d: 'The three stages found, read, named, and one step your marketing team carries out itself that same week.' },
+  { min: '10 min', t: 'Agency or your own team?', d: 'A case from practice: a marketing team took over the work itself. We show what it did and what the measurement shows afterwards.' },
+  { min: '5 min', t: 'Your place: how we train your team', d: 'Two paths after the webinar: intensive coaching for your team, or the Visibility Circle as a group. In the Circle there is only one place per category.' },
+  { min: '', t: 'Open Q&A', d: 'Your questions in conversation with Norbert Schuster and Oliver Parrizas. We collect them in the chat as we go.' },
 ];
 
 /* Fragen aus der gemeinsamen Quelle src/data/faq.en.ts (Neuverteilung 03.08.2026).
@@ -92,7 +96,7 @@ const faqSchema = JSON.stringify({
 const eventSchemas = slots.map((slot) => JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Event',
-  name: 'AI writes the shortlist. Are you on it? — Live webinar for software vendors, system integrators and IT service providers',
+  name: 'GEO in-house: your marketing team can do this itself. — Live webinar for B2B marketing teams',
   startDate: slot.iso,
   endDate: slot.end,
   eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
@@ -108,16 +112,16 @@ const eventSchemas = slots.map((slot) => JSON.stringify({
   ],
   isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: `${SITE_URL}/en/webinar/` },
-  description: 'Free live webinar, held in German, for software vendors, system integrators and IT service providers: how ChatGPT and co. decide which software and which IT partner your customers contact — with the results of the KI-Blindtest B2B-Tech 2026.',
+  description: 'Free live webinar, held in German, for heads of marketing and marketing teams: how your own team makes sure ChatGPT and co. recommend your company. With a live self-test and the figures from the KI-Blindtest B2B-Tech 2026.',
 }));
 ---
 
 <Layout
   lang={lang}
-  title="Live webinar: AI writes the shortlist | CodaAI"
-  description="Free live webinar for software vendors and IT service providers: how ChatGPT and co. write your buyers’ shortlist — with data from 3,744 AI answers. Held in German."
+  title="Live webinar: GEO in-house for your marketing team | CodaAI"
+  description="Live webinar on 20 January 2027: how your marketing team builds AI visibility (GEO) itself instead of buying it in. With live self-test. Held in German."
   jsonLd={[...eventSchemas, faqSchema]}
-  ogImage="https://www.codaai.ai/images/og-webinar.jpg?v=20261106"
+  ogImage="https://www.codaai.ai/images/og-webinar.jpg?v=20261229"
 >
   <Navbar lang={lang} />
 
@@ -167,13 +171,13 @@ const eventSchemas = slots.map((slot) => JSON.stringify({
 
         <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-center">
         <div class="max-w-3xl">
-          <p class="mb-4 text-base font-semibold text-muted-foreground lg:text-lg">For software vendors, system integrators and IT service providers</p>
+          <p class="mb-4 text-base font-semibold text-muted-foreground lg:text-lg">For B2B marketing teams. With examples from IT and software.</p>
           <h1 class="cai-h1 cai-kipp text-foreground">
-            <span class="k1 block">AI writes the shortlist.</span>
-            <span class="k2 block">Are you on it?</span>
+            <span class="k1 block">GEO in-house:</span>
+            <span class="k2 block">Your marketing team can do this itself.</span>
           </h1>
           <p class="mt-6 text-xl font-semibold leading-relaxed text-foreground lg:text-2xl">
-            How ChatGPT and co. decide which software and which IT partner your customers contact — before your sales team hears about it.
+            The technology of the future in marketing, learned instead of bought in. In 60 minutes you see how your own team makes sure ChatGPT and co. recommend your company.
           </p>
           <ul class="mt-6 flex flex-wrap gap-3" aria-label="Examples of buyer questions put to the AI">
             <li class="rounded-[14px] border border-border bg-card px-4 py-2 text-sm text-muted-foreground">“Which DMS works with SAP for a mid-sized company?”</li>
@@ -254,7 +258,7 @@ const eventSchemas = slots.map((slot) => JSON.stringify({
               </div>
               <div class="flex items-baseline justify-between gap-4">
                 <dt class="text-muted-foreground">For everyone registered</dt>
-                <dd class="text-right font-semibold text-foreground">Guide as PDF (German)</dd>
+                <dd class="text-right font-semibold text-foreground">Recording (German)</dd>
               </div>
             </dl>
 
@@ -367,7 +371,7 @@ const eventSchemas = slots.map((slot) => JSON.stringify({
       <!-- ── Die Lösung / Das erwartet Sie ────────────────────────────── -->
       <section aria-labelledby="h-learnings" class="border-t border-border py-16">
         <p class="mb-2 text-xs font-semibold uppercase tracking-widest text-cta-accessible">The answer — in the live webinar</p>
-        <h2 id="h-learnings" class="cai-h2 wfx-reveal text-foreground">Three answers you take away from the webinar</h2>
+        <h2 id="h-learnings" class="cai-h2 wfx-reveal text-foreground">Three answers your team takes away from the webinar</h2>
         <div class="mt-10 grid gap-6 md:grid-cols-3">
           {learnings.map((l, i) => (
             <article class="wfx-reveal flex flex-col rounded-2xl border border-border bg-card p-8 transition-shadow hover:shadow-lg">
@@ -455,13 +459,13 @@ const eventSchemas = slots.map((slot) => JSON.stringify({
       <!-- ── Ergebnis / Outcome mit Scroll-Audit ──────────────────────── -->
       <section aria-labelledby="h-outcome" class="border-t border-border py-16">
         <p class="mb-2 text-xs font-semibold uppercase tracking-widest text-cta-accessible">Your result</p>
-        <h2 id="h-outcome" class="cai-h2 wfx-reveal text-foreground">After 45 minutes you have:</h2>
+        <h2 id="h-outcome" class="cai-h2 wfx-reveal text-foreground">After 60 minutes you have:</h2>
         <ul class="wfx-reveal mt-8 max-w-3xl space-y-4">
           {[
-            ['Clarity on whether ChatGPT and co. recommend you', ' — and who they name instead.'],
+            ['Your own test', ' — who the AI recommends in your category, and whether your company is among them.'],
             ['The three stages found, read, named', ' — and which one your company depends on.'],
-            ['The figures from the KI-Blindtest B2B-Tech 2026', ' — what 3,744 AI answers on 100 IT and software companies mean for a company like yours.'],
-            ['The guide “Die KI schreibt die Shortlist.”', ' — everyone registered receives it by email after the webinar, together with the recording (both in German).'],
+            ['A first step for your team', ' — something your marketing carries out itself that same week.'],
+            ['The recording', ' — everyone registered receives it by email (in German). If you could not attend live, you can ask for the 15-minute short version based on your own result.'],
           ].map(([t, d]) => (
             <li class="flex items-start gap-3 leading-relaxed text-muted-foreground">
               <svg class="mt-1 h-5 w-5 shrink-0 text-cta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
@@ -531,9 +535,7 @@ const eventSchemas = slots.map((slot) => JSON.stringify({
                 Vertrieb neu denken” (2026). Creator of the strike2® framework: systematic lead
                 management along the buyer journey (Schuster-Modell®), presence where buyers go
                 to inform themselves (Wasserloch-Strategie®), and a sales funnel built around what
-                buyers actually need (Empathischer Funnel®). In the webinar he supplies the
-                strategic frame: from the silent pre-decision to a scalable system for revenue from
-                new and existing customers.
+                buyers actually need (Empathischer Funnel®). In the webinar he shows how personas and the buying centre lead to the questions your buyers put to the AI.
               </p>
             </div>
           </article>
@@ -551,9 +553,7 @@ const eventSchemas = slots.map((slot) => JSON.stringify({
                 sell technically demanding products worldwide — often the leader in their niche,
                 barely known outside their own industry. That is exactly where it is decided
                 whether an AI system knows a company and recommends it. He analysed the
-                KI-Blindtest Mittelstand 2026 and the KI-Blindtest B2B-Tech 2026. In the webinar
-                he shows the live cases: real AI answers, anonymised, and the figures from 100 IT
-                and software companies.
+                KI-Blindtest Mittelstand 2026 and the KI-Blindtest B2B-Tech 2026. He trains marketing teams to build their AI visibility themselves. In the webinar he leads the live self-test and shows what your own team can change.
               </p>
             </div>
           </article>
@@ -564,12 +564,12 @@ const eventSchemas = slots.map((slot) => JSON.stringify({
       <!-- ── Für wen ist das Webinar ──────────────────────────────────── -->
       <section aria-labelledby="h-fuerwen" class="border-t border-border py-16">
         <p class="mb-2 text-xs font-semibold uppercase tracking-widest text-cta-accessible">Who this webinar is for</p>
-        <h2 id="h-fuerwen" class="cai-h2 wfx-reveal text-foreground">Built for software vendors, system integrators and IT service providers</h2>
+        <h2 id="h-fuerwen" class="cai-h2 wfx-reveal text-foreground">Built for marketing teams that want to do it themselves</h2>
         <div class="mt-10 grid gap-6 md:grid-cols-3">
           {[
-            ['Managing directors', 'You want to know whether your company is on the shortlist the AI writes for your customers — before competitors extend their lead.'],
-            ['Heads of marketing', 'You invest in your website, content and review portals — and need to know whether any of it arrives in AI answers.'],
-            ['Heads of sales', 'You can feel enquiries thinning out or arriving with a finished shortlist — and you do not want to leave the silent pre-decision to chance.'],
+            ['Heads of marketing', 'You decide whether AI visibility is bought in or built up in your own team, and you want to see what your team can do itself.'],
+            ['Marketing teams', 'You look after the website, content and campaigns and want to learn a skill that is in demand in marketing right now.'],
+            ['Managing directors', 'You want to know whether your company appears in the AI’s answers, and you want that knowledge in your own company.'],
           ].map(([t, d]) => (
             <article class="wfx-reveal wfx-tilt rounded-2xl border border-border bg-card p-8">
               <h3 class="text-lg font-semibold leading-snug text-foreground">{t}</h3>
@@ -580,9 +580,9 @@ const eventSchemas = slots.map((slot) => JSON.stringify({
         <p class="mt-8 max-w-3xl font-medium text-foreground">You are in the right place if:</p>
         <ul class="mt-4 max-w-3xl space-y-3">
           {[
-            'You sell software, IT services, security or cloud solutions to businesses.',
+            'You are responsible for marketing in a B2B company, or help shape it. The examples come from IT and software; the craft applies in every industry.',
             'Your customers consult comparison portals, best-of lists and now the AI before the first contact.',
-            'Referrals still carry you — but the flow of enquiries is noticeably thinning out.',
+            'You want to build the knowledge in your own company instead of buying it in permanently.',
             'You want to know where you stand before you put budget into measures.',
           ].map((t) => (
             <li class="flex items-start gap-3 leading-relaxed text-muted-foreground">
@@ -591,7 +591,51 @@ const eventSchemas = slots.map((slot) => JSON.stringify({
             </li>
           ))}
         </ul>
-        <p class="mt-6 max-w-3xl text-sm text-muted-foreground">Not the right format for B2C shops — our methodology is built for B2B buying processes.</p>
+        <p class="mt-6 max-w-3xl text-sm text-muted-foreground">Bring your head of marketing or your team. Each person registers individually.</p>
+        <p class="mt-3 max-w-3xl text-sm text-muted-foreground">Not the right format for B2C shops — our methodology is built for B2B buying processes.</p>
+      </section>
+
+      <!-- ── Training: personal benefit for each person in the team (29.12.2026) ── -->
+      <section aria-labelledby="h-fortbildung" class="border-t border-border py-16">
+        <p class="mb-2 text-xs font-semibold uppercase tracking-widest text-cta-accessible">Training for your team</p>
+        <h2 id="h-fortbildung" class="cai-h2 wfx-reveal text-foreground">Training that every person in the team benefits from.</h2>
+        <p class="mt-4 max-w-3xl leading-relaxed text-muted-foreground">AI visibility is a skill marketing teams are learning now. The webinar is the way in, for the company and for each person who takes part.</p>
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          {[
+            ['You learn a skill that is in demand', 'If you understand how AI systems choose providers, you become the person your company turns to on the subject.'],
+            ['You learn on your own work', 'You check your own website and your own customers’ questions. What you see, you can apply the next day.'],
+            ['What you learn stays with you', 'The knowledge belongs to you and not to a service provider. You take it into every project and every future role.'],
+          ].map(([t, d]) => (
+            <article class="wfx-reveal rounded-2xl border border-border bg-card p-8">
+              <h3 class="text-lg font-semibold leading-snug text-foreground">{t}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{d}</p>
+            </article>
+          ))}
+        </div>
+        <p class="mt-8 max-w-3xl font-medium text-foreground">For heads of marketing this means: you invest one hour in training your team, free of charge. Held in German.</p>
+        <div class="mt-8">
+          <WebinarSignup label="Register for the webinar" />
+        </div>
+      </section>
+
+      <!-- ── After the webinar: we train your team (29.12.2026) ───────── -->
+      <section aria-labelledby="h-training" class="border-t border-border py-16">
+        <p class="mb-2 text-xs font-semibold uppercase tracking-widest text-cta-accessible">After the webinar</p>
+        <h2 id="h-training" class="cai-h2 wfx-reveal text-foreground">We train your team. The knowledge stays with you.</h2>
+        <p class="mt-4 max-w-3xl leading-relaxed text-muted-foreground">Many providers take on AI visibility as a service. We teach it to your marketing team. For your staff it is training on their own work. There are two paths:</p>
+        <div class="mt-10 grid gap-6 md:grid-cols-2">
+          {[
+            ['Intensive coaching', '12 weeks with your team, on your own topics and pages. After that your team carries on independently.'],
+            ['Visibility Circle', 'The group for marketing teams from different industries: one topic each month, plus a one-to-one session and ongoing measurement of your AI visibility.'],
+          ].map(([t, d]) => (
+            <article class="wfx-reveal rounded-2xl border border-border bg-card p-8">
+              <h3 class="text-lg font-semibold leading-snug text-foreground">{t}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{d}</p>
+            </article>
+          ))}
+        </div>
+        <p class="mt-8 max-w-3xl font-medium text-foreground">In the Circle there is only one place per category. Your competitor never sits at the same table.</p>
+        <p class="mt-3 max-w-3xl text-sm text-muted-foreground">We show how both paths work at the end of the webinar. Coaching and Circle are held in German.</p>
       </section>
 
       {/* ── FAQ ─────────────────────────────────────────────────────────
@@ -609,8 +653,8 @@ const eventSchemas = slots.map((slot) => JSON.stringify({
       <!-- ── Schluss-CTA ────────────────────────────────────────────── -->
       <section aria-labelledby="h-schluss" class="border-t border-border py-16">
         <div class="rounded-3xl bg-muted/30 p-8 text-center sm:p-12">
-          <h2 id="h-schluss" class="cai-h2 wfx-reveal text-foreground">60 minutes that show whether you are on the shortlist.</h2>
-          <p class="mx-auto mt-3 max-w-xl text-muted-foreground">Free, with the guide for everyone registered — all we need is your website, your name and your email. Held in German.</p>
+          <h2 id="h-schluss" class="cai-h2 wfx-reveal text-foreground">60 minutes after which your team knows where to start.</h2>
+          <p class="mx-auto mt-3 max-w-xl text-muted-foreground">Free, with the recording for everyone registered. All we need is your website, your name and your email. Held in German.</p>
           <div class="mt-8 flex justify-center">
             <WebinarSignup label="Secure your place now" align="center" lang={lang} />
           </div>
@@ -694,7 +738,7 @@ const eventSchemas = slots.map((slot) => JSON.stringify({
   // Bewusst erst ab 2 Wochen vor dem Termin sichtbar (Entscheidung Oli × Norbert 17.07.):
   // bei 50+ Tagen Restlaufzeit wirkt ein Countdown kontraproduktiv.
   const CD_SHOW_FROM = new Date('2026-08-25T00:00:00+02:00').getTime();
-  const slotDates = ['2026-11-24T11:00:00+01:00'].map((d) => new Date(d)); // 30.10.2026: moved to 24 Nov
+  const slotDates = ['2027-01-20T11:00:00+01:00'].map((d) => new Date(d)); // 30.10.2026: moved to 24 Nov
   const cdBox = $('w-countdown');
   const pad = (n: number) => String(n).padStart(2, '0');
   const tickCd = () => {
