@@ -40,7 +40,7 @@ Dasselbe kostenlose Webinar am Montag, 01.02.2027, 15:00 Uhr, für Marketing-Tea
 
 ### Webinar „GEO inhouse" für Energie und Elektrotechnik
 URL: ${BASE_URL}/webinar/energie/
-Dasselbe kostenlose Webinar am Montag, 22.02.2027, 15:00 Uhr, für Marketing-Teams bei Herstellern der Elektrotechnik, Energieversorgern und Energiedienstleistern. Mit Live-Selbsttest an der eigenen Website. Die eigene Messung für die Branche (sieben Themenfelder von Energieverteilung bis Versorger) folgt vor dem Termin.
+Dasselbe kostenlose Webinar am Donnerstag, 04.03.2027, 11:00 Uhr, für Marketing-Teams bei Herstellern der Elektrotechnik, Energieversorgern und Energiedienstleistern. Mit Live-Selbsttest an der eigenen Website. Die eigene Messung für die Branche (sieben Themenfelder von Energieverteilung bis Versorger) folgt vor dem Termin.
 
 ### Fragen & Antworten
 URL: ${BASE_URL}/faq/
