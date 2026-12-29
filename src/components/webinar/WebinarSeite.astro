@@ -608,14 +608,14 @@ const eventSchemas = slots.map((slot) => JSON.stringify({
         <p class="mt-3 max-w-3xl text-sm text-muted-foreground">Wie beide Wege ablaufen, zeigen wir am Ende des Webinars.</p>
       </section>
 
-      <!-- ── Die Reihe: drei Branchen, drei Termine (29.12.2026) ───────
+      <!-- ── Die Reihe: je Branche ein Termin (29.12.2026) ───────
            Erscheint nur, wenn WEBINAR_REIHE mehr als eine Seite nennt. -->
       {reihe.length > 1 && (
       <section aria-labelledby="h-reihe" class="border-t border-border py-16">
         <p class="mb-2 text-xs font-semibold uppercase tracking-widest text-cta-accessible">Die Webinar-Reihe 2027</p>
-        <h2 id="h-reihe" class="cai-h2 wfx-reveal text-foreground">Ein Webinar, drei Termine nach Branche</h2>
-        <p class="mt-4 max-w-3xl leading-relaxed text-muted-foreground">Der Ablauf ist an allen drei Terminen gleich. Beispiele und Zielgruppe wechseln mit der Branche.</p>
-        <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <h2 id="h-reihe" class="cai-h2 wfx-reveal text-foreground">Ein Webinar, je Branche ein Termin</h2>
+        <p class="mt-4 max-w-3xl leading-relaxed text-muted-foreground">Der Ablauf ist an allen Terminen gleich. Zahlen, Beispiele und Zielgruppe wechseln mit der Branche.</p>
+        <div class={`mt-10 grid gap-6 ${reihe.length > 2 ? 'md:grid-cols-3' : 'md:grid-cols-2 max-w-4xl'}`}>
           {reihe.map((r) => (
             <article class="wfx-reveal rounded-2xl border border-border bg-card p-8" data-wslot-end={r.key === v.key ? undefined : r.end}>
               <h3 class="text-lg font-semibold leading-snug text-foreground">{r.branche}</h3>

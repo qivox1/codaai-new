@@ -34,6 +34,10 @@ Auswertung von 7.184 KI-Antworten zu 449 mittelständischen Unternehmen aus 258 
 URL: ${BASE_URL}/webinar/
 Kostenloses Webinar für Marketingleitungen und Marketing-Teams im B2B am Mittwoch, 20.01.2027, 11:00 Uhr, mit Norbert Schuster (strike2) und Oliver Parrizas: wie das eigene Marketing-Team KI-Sichtbarkeit (GEO) selbst aufbaut, statt sie einzukaufen. Mit Live-Selbsttest und den Ergebnissen des KI-Blindtest B2B-Tech 2026 (3.744 KI-Antworten zu 100 IT- und Softwarefirmen, in vier von fünf Antworten fehlt die gefragte Firma).
 
+### Webinar „GEO inhouse" für die Antriebs- und Fluidtechnik
+URL: ${BASE_URL}/webinar/antriebstechnik/
+Dasselbe kostenlose Webinar am Montag, 01.02.2027, 15:00 Uhr, für Marketing-Teams von Herstellern und Händlern der Antriebs- und Fluidtechnik. Grundlage sind zwei eigene Messungen aus November und Dezember 2026 (85 Hersteller und Händler, 131 Käuferfragen, 1.620 KI-Antworten): Beschreibt ein Kunde sein Problem, nennen 59 % der Antworten gar keinen Anbieter.
+
 ### Fragen & Antworten
 URL: ${BASE_URL}/faq/
 Unterschied zwischen SEO, AEO und GEO, wie KI-Sichtbarkeit gemessen wird, Laufzeiten und die Zusammenarbeit mit bestehenden Agenturen.

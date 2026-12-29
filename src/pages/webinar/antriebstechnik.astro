@@ -1,0 +1,11 @@
+---
+/**
+ * Webinar-Reihe „GEO inhouse“ 2027 — Antriebs- und Fluidtechnik, Mo 01.02.2027, 15 Uhr (/webinar/antriebstechnik/).
+ * Die Seite selbst liegt in src/components/webinar/WebinarSeite.astro,
+ * die Branchen-Inhalte in src/data/webinar-varianten.ts, der Termin in src/data/webinar-slots.ts.
+ */
+import WebinarSeite from '../../components/webinar/WebinarSeite.astro';
+import { WEBINAR_VARIANTEN } from '../../data/webinar-varianten';
+---
+
+<WebinarSeite v={WEBINAR_VARIANTEN.antrieb} />

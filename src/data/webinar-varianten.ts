@@ -232,4 +232,5 @@ export const WEBINAR_VARIANTEN: Record<WebinarKey, WebinarVariante> = {
 };
 
 /** Reihenfolge der Reihen-Übersicht. */
-export const WEBINAR_REIHE: WebinarKey[] = ['it'];
+/* 29.12.2026: Energie und Elektrotechnik folgt, sobald die Branchenstudie steht (Entscheidung Oli). */
+export const WEBINAR_REIHE: WebinarKey[] = ['it', 'antrieb'];
