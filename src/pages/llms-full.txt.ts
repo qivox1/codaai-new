@@ -38,6 +38,10 @@ Kostenloses Webinar für Marketingleitungen und Marketing-Teams im B2B am Mittwo
 URL: ${BASE_URL}/webinar/antriebstechnik/
 Dasselbe kostenlose Webinar am Montag, 01.02.2027, 15:00 Uhr, für Marketing-Teams von Herstellern und Händlern der Antriebs- und Fluidtechnik. Grundlage sind zwei eigene Messungen aus November und Dezember 2026 (85 Hersteller und Händler, 131 Käuferfragen, 1.620 KI-Antworten): Beschreibt ein Kunde sein Problem, nennen 59 % der Antworten gar keinen Anbieter.
 
+### Webinar „GEO inhouse" für Energie und Elektrotechnik
+URL: ${BASE_URL}/webinar/energie/
+Dasselbe kostenlose Webinar am Montag, 22.02.2027, 15:00 Uhr, für Marketing-Teams bei Herstellern der Elektrotechnik, Energieversorgern und Energiedienstleistern. Mit Live-Selbsttest an der eigenen Website. Die eigene Messung für die Branche (sieben Themenfelder von Energieverteilung bis Versorger) folgt vor dem Termin.
+
 ### Fragen & Antworten
 URL: ${BASE_URL}/faq/
 Unterschied zwischen SEO, AEO und GEO, wie KI-Sichtbarkeit gemessen wird, Laufzeiten und die Zusammenarbeit mit bestehenden Agenturen.

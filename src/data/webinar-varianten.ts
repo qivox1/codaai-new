@@ -13,9 +13,10 @@
  *             (01./02.12.2026, 44 Hersteller, 36 Fragen, 360 Antworten). Auf der Seite bewusst
  *             OHNE Verbandsnamen (Entscheidung Oli 29.12.2026). Kennzahl dort: Anteil der
  *             Antworten, in denen mindestens ein gemessenes Unternehmen im Text steht.
- *  - energie: noch keine Branchenstudie. Zahlen aus dem branchenübergreifenden KI-Blindtest
- *             Mittelstand 2026 (src/data/studie.ts) und so beschriftet. Sobald die
- *             Branchenmessung steht, hier Zahlen, Beleg und Figur ersetzen.
+ *  - energie: noch keine Branchenstudie (Stand 29.12.2026). Aufbau wie `antrieb`, die Themenfelder
+ *             stehen fest, alle Werte sind offen (`offen: true`, Anzeige „… %“) — Entscheidung Oli
+ *             29.12.2026. Sobald die Messung steht: in `figur.zeilen` und `painStats` die Werte
+ *             eintragen und `offen` entfernen, Beleg, Nachsatz, Agenda-Satz und FAQ anpassen.
  */
 import { faqWebinar, type FaqItem } from './faq';
 import type { WebinarKey } from './webinar-slots';
@@ -42,9 +43,11 @@ export interface WebinarVariante {
   figur?: {
     titel: string;
     unter: string;
-    zeilen: { label: string; sub?: string; w: number; wert: string; note?: string; hot?: boolean }[];
+    /** `offen`: Wert steht noch aus (Messung folgt) — Balken leer, Zahl blass. */
+    zeilen: { label: string; sub?: string; w: number; wert: string; note?: string; hot?: boolean; offen?: boolean }[];
   };
-  painStats: { n: string; t: string; d: string; b: string }[];
+  /** `offen`: Wert steht noch aus — Zahl blass, `b` erscheint ohne „Basis:“. */
+  painStats: { n: string; t: string; d: string; b: string; offen?: boolean }[];
   painDaily: string[];
   /** Kleingedrucktes unter der Problem-Sektion (Quelle der Zahlen). */
   nachsatz: string[];
@@ -190,17 +193,27 @@ export const WEBINAR_VARIANTEN: Record<WebinarKey, WebinarVariante> = {
     zielgruppe: 'Für Marketing-Teams in Energie und Elektrotechnik: Hersteller, Versorger und Energiedienstleister.',
     fragen: ['„Welche Hersteller liefern Ladeinfrastruktur für Betriebshöfe?“', '„Welcher Energiedienstleister plant PV und Speicher für Gewerbe?“'],
     beleg: [
-      'KI-Blindtest Mittelstand 2026, branchenübergreifend: ',
-      { b: '449 B2B-Unternehmen' }, ', ',
-      { b: '3.592 Einkäuferfragen' }, ', ',
-      { b: '7.184 ausgewertete KI-Antworten' },
-      ' aus ChatGPT und der Google KI-Übersicht.',
+      'Wir messen Energie und Elektrotechnik eigens für dieses Webinar: ',
+      { b: 'Käuferfragen aus sieben Themenfeldern' },
+      ' an ChatGPT, Claude, Gemini, Perplexity und Googles KI-Modus, alle mit Websuche. Die Zahlen stehen vor dem Termin auf dieser Seite.',
     ],
-    belegLink: { href: '/studie-b2b-mittelstand/', label: 'Zur Studie' },
+    figur: {
+      titel: 'Wo steht Ihr Themenfeld?',
+      unter: 'Anteil der KI-Antworten, in denen mindestens einer der gemessenen Anbieter genannt wird. Die Werte folgen mit der Messung.',
+      zeilen: [
+        { label: 'Energieverteilung & Schaltanlagen', w: 0, wert: '… %', offen: true },
+        { label: 'Verbindungstechnik & Kabel', w: 0, wert: '… %', offen: true },
+        { label: 'Automatisierung & Sensorik', w: 0, wert: '… %', offen: true },
+        { label: 'Speicher, Photovoltaik & Leistungselektronik', w: 0, wert: '… %', offen: true },
+        { label: 'Ladeinfrastruktur', w: 0, wert: '… %', offen: true },
+        { label: 'Energiemanagement-Software', w: 0, wert: '… %', offen: true },
+        { label: 'Versorger & Energiedienstleister', w: 0, wert: '… %', offen: true },
+      ],
+    },
     painStats: [
-      { n: '55 %', t: 'der Einkäuferfragen bleiben ohne Nennung des Unternehmens', d: 'In 1.965 von 3.592 Fragen nennt keine der beiden KI-Antworten das untersuchte Unternehmen. In keiner Statistik taucht das auf.', b: '3.592 Einkäuferfragen' },
-      { n: '47 %', t: 'der Unternehmen werden durch Wettbewerber ersetzt', d: 'Bei 210 von 449 Unternehmen empfiehlt die KI namentlich Wettbewerber, während das Unternehmen selbst bei der Mehrheit seiner Fragen fehlt.', b: '449 Unternehmen' },
-      { n: '35 %', t: 'der bei Google starken Unternehmen sind in ChatGPT unsichtbar', d: 'Mehr als 100 Top-10-Rankings bei Google, und trotzdem nennt ChatGPT das Unternehmen bei keiner seiner Fragen. Gute Rankings allein reichen nicht.', b: '361 Unternehmen' },
+      { n: '… %', t: 'der Antworten auf Problemfragen nennen einen der gemessenen Anbieter', d: 'Beschreibt ein Kunde sein Problem, etwa Lastspitzen im Werk oder fehlende Ladepunkte im Fuhrpark: Kommt dann ein Anbieter Ihrer Branche in der Antwort vor?', b: 'Wert folgt mit der Messung', offen: true },
+      { n: '… %', t: 'der Antworten auf Problemfragen nennen gar keinen Anbieter', d: 'Die KI erklärt ein Problem oft ausführlich, ohne zu sagen, wer es löst. Wo das so ist, ist der Platz in der Kategorie noch frei.', b: 'Wert folgt mit der Messung', offen: true },
+      { n: '… %', t: 'aller Nennungen gehen an die fünf meistgenannten Unternehmen', d: 'Eine Antwort nennt selten mehr als drei oder vier Namen. Wie stark sich die Nennungen in Ihrer Branche auf wenige Unternehmen verteilen, zeigt die Messung.', b: 'Wert folgt mit der Messung', offen: true },
     ],
     painDaily: [
       'Ein Planer, Einkäufer oder Energiemanager fragt die KI nach Anbietern und bekommt drei oder vier Namen. Ob Ihrer dabei ist, erfahren Sie nicht.',
@@ -209,9 +222,9 @@ export const WEBINAR_VARIANTEN: Record<WebinarKey, WebinarVariante> = {
       'Ihr Geschäft lebt von Empfehlungen. Die KI ist gerade der Kollege geworden, der empfiehlt.',
     ],
     nachsatz: [
-      'Die Zahlen oben stammen aus dem KI-Blindtest Mittelstand 2026: 7.184 KI-Antworten zu 449 mittelständischen B2B-Unternehmen aus vielen Branchen. Eine eigene Auswertung für Energie und Elektrotechnik gibt es noch nicht. Wie es in Ihrer Kategorie aussieht, sehen Sie im Live-Selbsttest.',
+      'Die Zahlen für Energie und Elektrotechnik messen wir eigens für dieses Webinar und tragen sie vor dem Termin hier ein. Wie es in Ihrer eigenen Kategorie aussieht, prüfen Sie schon jetzt mit dem Visibility Snapshot weiter unten auf dieser Seite.',
     ],
-    agendaZahlen: 'Oliver Parrizas mit den Zahlen aus dem KI-Blindtest Mittelstand 2026: In mehr als der Hälfte der Einkäuferfragen nennt die KI das gefragte Unternehmen nicht. Wer jetzt anfängt, besetzt seine Kategorie.',
+    agendaZahlen: 'Oliver Parrizas mit den Zahlen aus der Messung für Energie und Elektrotechnik: wie oft die KI Anbieter Ihrer Branche nennt und in welchen Themenfeldern noch Plätze frei sind. Wer jetzt anfängt, besetzt seine Kategorie.',
     fuerwen: [
       'Sie Marketing bei einem Hersteller der Elektrotechnik, einem Energieversorger oder einem Energiedienstleister verantworten oder mitgestalten.',
       'Ihre Kunden vor dem Erstkontakt Portale, Verzeichnisse und inzwischen die KI befragen.',
@@ -220,7 +233,7 @@ export const WEBINAR_VARIANTEN: Record<WebinarKey, WebinarVariante> = {
       ...faqAllgemeinWebinar,
       {
         q: 'Gibt es schon Zahlen für Energie und Elektrotechnik?',
-        a: 'Noch keine eigene Branchenauswertung. Die Zahlen auf dieser Seite stammen aus dem KI-Blindtest Mittelstand 2026 mit 449 B2B-Unternehmen aus vielen Branchen. Wie es in Ihrer Kategorie aussieht, prüfen Sie im Live-Selbsttest an Ihrer eigenen Website.',
+        a: 'Die Messung für Energie und Elektrotechnik machen wir eigens für dieses Webinar. Die Zahlen stehen vor dem Termin auf dieser Seite. Wie es in Ihrer eigenen Kategorie aussieht, prüfen Sie schon jetzt mit dem Visibility Snapshot auf dieser Seite und im Webinar im Live-Selbsttest.',
       },
       {
         q: 'Wir sind Energieversorger, kein Hersteller — passt das Webinar trotzdem?',
@@ -233,4 +246,4 @@ export const WEBINAR_VARIANTEN: Record<WebinarKey, WebinarVariante> = {
 
 /** Reihenfolge der Reihen-Übersicht. */
 /* 29.12.2026: Energie und Elektrotechnik folgt, sobald die Branchenstudie steht (Entscheidung Oli). */
-export const WEBINAR_REIHE: WebinarKey[] = ['it', 'antrieb'];
+export const WEBINAR_REIHE: WebinarKey[] = ['it', 'antrieb', 'energie'];

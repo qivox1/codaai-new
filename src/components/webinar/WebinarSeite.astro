@@ -302,7 +302,7 @@ const eventSchemas = slots.map((slot) => JSON.stringify({
               <li class="wfx-seg-row">
                 <div class="wfx-seg-lab"><span class="font-semibold text-foreground">{z.label}</span>{z.sub && <Fragment>{' '}<span class="whitespace-nowrap text-sm text-muted-foreground">{z.sub}</span></Fragment>}</div>
                 <div class="wfx-seg-track" aria-hidden="true"><span class={`wfx-seg-bar${z.hot ? ' wfx-seg-hot' : ''}`} style={`--w:${z.w}%`}></span></div>
-                <div class="wfx-seg-val"><span class="text-xl font-bold tabular-nums text-foreground">{z.wert}</span>{z.note && <Fragment>{' '}<span class="text-sm text-muted-foreground">{z.note}</span></Fragment>}</div>
+                <div class="wfx-seg-val"><span class={`text-xl font-bold tabular-nums ${z.offen ? 'text-muted-foreground/40' : 'text-foreground'}`}>{z.wert}</span>{z.note && <Fragment>{' '}<span class="text-sm text-muted-foreground">{z.note}</span></Fragment>}</div>
               </li>
             ))}
           </ul>
@@ -311,10 +311,10 @@ const eventSchemas = slots.map((slot) => JSON.stringify({
         <div class="mt-6 grid gap-6 md:grid-cols-3">
           {painStats.map((p) => (
             <article class="wfx-reveal wfx-pcard flex flex-col rounded-2xl p-8">
-              <span class="wfx-pnum text-5xl font-bold tabular-nums tracking-tight text-foreground">{p.n}</span>
+              <span class={`wfx-pnum text-5xl font-bold tabular-nums tracking-tight ${p.offen ? 'text-muted-foreground/40' : 'text-foreground'}`}>{p.n}</span>
               <h3 class="mt-4 text-lg font-semibold leading-snug text-foreground">{p.t}</h3>
               <p class="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{p.d}</p>
-              <p class="wfx-pbase mt-6 pt-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Basis: {p.b}</p>
+              <p class="wfx-pbase mt-6 pt-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{p.offen ? p.b : `Basis: ${p.b}`}</p>
             </article>
           ))}
         </div>
