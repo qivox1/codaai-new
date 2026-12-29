@@ -65,13 +65,13 @@ const SCOPED_ALLOW = {
     // GSAP-Animationsziele: hsl(var(--x)) ist nicht interpolierbar.
     'src/components/premium/Home.astro',
     // Flip-Word-Farben werden als String an die Komponente übergeben.
-    'src/pages/webinar.astro',
+    'src/components/webinar/WebinarSeite.astro',
   ],
   // ── Angebots-Magenta, benannte Ausnahme (F4). Die eine vollflächige
   //    Magenta-Fläche. Weiß darauf 4,7:1; auf #DF41FB wären es 3,34:1. ──────
   '#c405e6': [
     'src/components/premium/Home.astro',
-    'src/pages/webinar.astro',
+    'src/components/webinar/WebinarSeite.astro',
   ],
   // ── DottedMap baut aus diesem Wert ein SVG als Data-URL. Eine
   //    CSS-Variable kann darin nicht aufgelöst werden. ──────────────────────

@@ -32,7 +32,8 @@ const LANG_NOTE_SHORT = 'Held in German';
 // 06.11.2026: H1 "AI writes the shortlist. / Are you on it?" — fixed second line instead of rotating words.
 
 // 01.10.2026: zwei Termine zur Wahl, seit 06.10.2026 nur noch ein Termin, seit 30.10.2026 der 24.11. — Quelle src/data/webinar-slots.ts
-const slots = WEBINAR_SLOTS.map((s) => ({ id: s.id, day: s.en.dayLong, date: s.en.date, time: s.en.time, iso: s.start, end: s.end, short: `${s.en.day}, ${s.en.dateShort} ${s.start.slice(0, 4)}`, dateShort: s.en.dateShort, tz: s.en.time.split(' ').pop() }));
+const slots = WEBINAR_SLOTS.filter((s) => s.key === 'it').map((s) => ({ // 29.12.2026: nur das IT-Webinar hat eine englische Seite
+  id: s.id, day: s.en.dayLong, date: s.en.date, time: s.en.time, iso: s.start, end: s.end, short: `${s.en.day}, ${s.en.dateShort} ${s.start.slice(0, 4)}`, dateShort: s.en.dateShort, tz: s.en.time.split(' ').pop() }));
 
 // Schmerzpunkte (Problem-Sektion) — jede Zahl aus der eigenen Studie belegt
 // Figures from the KI-Blindtest B2B-Tech 2026 (5/6 Nov 2026, 100 companies, 3,744 valid answers).

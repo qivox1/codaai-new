@@ -20,8 +20,11 @@ interface Props {
   /** 04.08.2026 (EN-Relaunch): Sichtbare Texte folgen der Seitensprache.
    *  Klassen, IDs, Datenattribute, Endpoint und Ablauf bleiben identisch. */
   lang?: 'de' | 'en';
+  /** 29.12.2026: Slot-ID der Seite (Webinar-Reihe 2027, je Branche ein Termin). Ohne Angabe:
+   *  die Termine des ersten Eintrags in WEBINAR_SLOTS (IT-Webinar, auch /en/webinar). */
+  slot?: string;
 }
-const { label, align = 'start', theme = 'light', open = false, emit = false, lang = 'de' } = Astro.props;
+const { label, align = 'start', theme = 'light', open = false, emit = false, lang = 'de', slot } = Astro.props;
 const isEn = lang === 'en';
 
 const cta = label ?? (isEn ? 'Register for the webinar' : 'Zum Webinar anmelden');
@@ -31,13 +34,14 @@ const privacyHref = isEn ? `${base}/en/privacy-policy/` : `${base}/datenschutz/`
    synchronisiert alle Instanzen und die Termin-Kacheln der Hero-Karte ueber das Event
    `codaai:wslot` und blendet vergangene Termine aus. */
 const slotGroup = `wslot-${Math.random().toString(36).slice(2, 8)}`;
-const slotItems = WEBINAR_SLOTS.map((s, i) => ({
+const slotPool = slot ? WEBINAR_SLOTS.filter((s) => s.id === slot) : WEBINAR_SLOTS.filter((s) => s.key === WEBINAR_SLOTS[0].key);
+const slotItems = slotPool.map((s, i) => ({
   id: s.id,
   end: s.end,
   checked: i === 0,
   label: isEn ? `${s.en.day}, ${s.en.date}` : `${s.de.day}, ${s.de.date}`,
   time: isEn ? s.en.time : s.de.time,
-  when: isEn ? `${s.en.day}, ${s.en.date}, 11:00 ${s.en.time.split(' ').pop()}` : `${s.de.day}, ${s.de.date}, 11:00 Uhr`,
+  when: isEn ? `${s.en.day}, ${s.en.date}, ${s.start.slice(11, 16)} ${s.en.time.split(' ').pop()}` : `${s.de.day}, ${s.de.date}, ${s.start.slice(11, 16)} Uhr`,
 }));
 
 const t = isEn
